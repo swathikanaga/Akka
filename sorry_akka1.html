@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Sorry Akka</title>
+
+<style>
+
+body{
+background:#ffe6f0;
+font-family:cursive;
+text-align:center;
+overflow:hidden;
+}
+
+.container{
+margin-top:100px;
+}
+
+h1{
+color:#ff4da6;
+}
+
+button{
+padding:10px 20px;
+font-size:18px;
+background:#ff66b2;
+border:none;
+border-radius:10px;
+color:white;
+cursor:pointer;
+}
+
+img{
+width:250px;
+border-radius:20px;
+box-shadow:0 0 10px pink;
+margin-top:20px;
+}
+
+.heart{
+position:fixed;
+top:-10px;
+color:red;
+animation:fall 5s linear infinite;
+}
+
+.flower{
+position:fixed;
+top:-10px;
+animation:fall 7s linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(0)}
+100%{transform:translateY(100vh)}
+}
+
+.final{
+font-size:40px;
+color:#ff1a8c;
+margin-top:200px;
+animation:zoom 2s infinite alternate;
+}
+
+@keyframes zoom{
+from{transform:scale(1)}
+to{transform:scale(1.2)}
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+<source src="music.mp3" type="audio/mp3">
+</audio>
+
+<div class="container">
+
+<h1 id="text"></h1>
+
+<button onclick="nextMsg()">Next 💗</button>
+
+<br><br>
+
+<img id="sisterImg" src="sister1.jpg">
+
+</div>
+
+<script>
+
+let messages=[
+"Hi Akka  💗",
+"Enakku theriyum neenga kovama irukinga 😔",
+"Ana naan unga thangachi thaane 🥺",
+"Venumnu pannala akka 😞",
+"Nejama ennala romba mudiyala atha...",
+"I am really really sorry akka 💔",
+"Unna hurt panna enakku romba kashtama irukku 😢",
+"Akka enna mannikaa manika matiya? 🥺",
+"Please forgive me akka 🙏",
+"Neenga pesama iruntha enakku romba kastam 😔"
+];
+
+
+let i=0;
+let j=0;
+
+function typeEffect(){
+
+if(j < messages[i].length){
+
+document.getElementById("text").innerHTML += messages[i].charAt(j);
+
+j++;
+
+setTimeout(typeEffect,60);
+
+}
+
+}
+
+typeEffect();
+
+function nextMsg(){
+
+document.getElementById("music").play();
+
+i++;
+
+if(i<messages.length){
+
+document.getElementById("text").innerHTML="";
+
+j=0;
+
+typeEffect();
+
+}
+
+else{
+
+document.querySelector(".container").innerHTML=
+"<div class='final'>Forgive me  🥺💗</div>";
+
+}
+
+}
+
+let images=[
+"sister1.jpg",
+"sister2.jpg",
+"sister3.jpg"
+];
+
+let index=0;
+
+setInterval(function(){
+
+index++;
+
+if(index>=images.length){
+index=0;
+}
+
+document.getElementById("sisterImg").src=images[index];
+
+},3000);
+
+
+function hearts(){
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="💗";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(20+Math.random()*30)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{heart.remove()},5000);
+
+}
+
+setInterval(hearts,300);
+
+
+function flowers(){
+
+let flower=document.createElement("div");
+
+flower.className="flower";
+
+flower.innerHTML="🌸";
+
+flower.style.left=Math.random()*100+"vw";
+
+flower.style.fontSize=(20+Math.random()*30)+"px";
+
+document.body.appendChild(flower);
+
+setTimeout(()=>{flower.remove()},7000);
+
+}
+
+setInterval(flowers,500);
+
+</script>
+
+</body>
+</html>
